@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="50M$ – webdesign všeho druhu. Weby, které vypadají draze na první pohled.">
 <link rel="icon" href="assets/logo.jpg">
+<link rel="preload" as="image" href="assets/poster.jpg">
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500;1,6..96,800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Permanent+Marker&display=swap">
@@ -29,7 +30,7 @@ a{color:#555}a:hover{color:#000}
 .ice{font-family:'Archivo Black',Impact,sans-serif;background:#111 url(assets/ice1.jpg) center/300px;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #8E949C;filter:drop-shadow(0 .035em 0 #0A0A0A) drop-shadow(0 .1em .14em rgba(0,0,0,.35));letter-spacing:-.04em}
 .ice.s{background-size:90px;-webkit-text-stroke:.6px #6B7280;filter:drop-shadow(0 2px 0 #0A0A0A)}
 .sp{position:absolute;font-size:34px;line-height:1;color:#0A0A0A;animation:tw 2.4s ease-in-out infinite;pointer-events:none}
-.fl{animation:fl 6s ease-in-out infinite}.spin{animation:spinY 5s ease-in-out infinite}.pop{animation:pop .9s cubic-bezier(.2,.9,.2,1) both}
+.fl{animation:fl 6s ease-in-out infinite;will-change:transform}.sp{will-change:transform,opacity}video{transform:translateZ(0)}.spin{animation:spinY 5s ease-in-out infinite}.pop{animation:pop .9s cubic-bezier(.2,.9,.2,1) both}
 .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 18px 50px rgba(0,0,0,.35);color:#fff}.btn.w:hover{color:#0A0A0A}
 .nl{color:#0A0A0A;text-decoration:none;position:relative}.nl::after{content:'$';position:absolute;right:-14px;top:0;opacity:0;transition:opacity .2s,transform .2s;transform:translateY(8px)}.nl:hover{color:#0A0A0A}.nl:hover::after{opacity:1;transform:none}
 .ph{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}@keyframes glint{0%,84%{transform:translateX(-300%) skewX(-18deg)}100%{transform:translateX(1000%) skewX(-18deg)}}@keyframes par{from{translate:0 70px}to{translate:0 -70px}}
@@ -45,7 +46,7 @@ a{color:#555}a:hover{color:#000}
 <div style="background: #fff; color: #0A0A0A; font-family: Inter, system-ui, sans-serif; overflow: hidden; position: relative">
 <div class="bar" style="position: fixed; top: 0; left: 0; right: 0; height: 4px; background: #0A0A0A; transform-origin: left; transform: scaleX(0); z-index: 30"></div>
 <div aria-hidden="true" style="background: #0A0A0A; color: #fff; padding: 11px 0; overflow: hidden; white-space: nowrap; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: .16em"><div style="display: inline-block; animation: mq 22s linear infinite"><span>Místa na [MĚSÍC] mizí ✦ Kdo váhá, platí víc ✦ Tvoje konkurence už píše ✦ 50M$ ✦ Levný web je ten nejdražší ✦ Stay iced ✦ </span><span>Místa na [MĚSÍC] mizí ✦ Kdo váhá, platí víc ✦ Tvoje konkurence už píše ✦ 50M$ ✦ Levný web je ten nejdražší ✦ Stay iced ✦ </span></div></div>
-<header style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px clamp(20px, 5vw, 72px); background: rgba(255,255,255,.82); backdrop-filter: blur(14px); border-bottom: 1px solid #E4E4E7">
+<header style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px clamp(20px, 5vw, 72px); background: rgba(255,255,255,.97); border-bottom: 1px solid #E4E4E7">
 <a href="#top" style="display: block; background: #000; border-radius: 16px; padding: 4px 14px"><img src="assets/logo.jpg" alt="Logo 50M$" style="height: 54px; display: block"></a>
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 30px; font-size: 13px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">
 <a class="nl" href="#lifestyle" style="padding: 12px 0">Lifestyle</a>
@@ -57,9 +58,9 @@ a{color:#555}a:hover{color:#000}
 <section id="top" style="position: relative; padding: 20px clamp(20px, 5vw, 72px) 90px">
 <div style="position: relative; z-index: 2; max-width: 1296px; margin: 0 auto; position: relative">
 <div class="pop" style="position: relative; aspect-ratio: 1280 / 640; border-radius: 36px; overflow: hidden; background: #0A0A0A url(assets/ten.jpg) center/cover; box-shadow: 0 40px 100px rgba(0,0,0,.3)">
-<video src="assets/hero.mp4" autoplay muted loop playsinline aria-label="Video: bankovky, počítačka peněz a auto v noci" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<video src="assets/hero.mp4" poster="assets/poster.jpg" preload="auto" autoplay muted loop playsinline aria-label="Video: bankovky, počítačka peněz a auto v noci" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 78%; background: linear-gradient(180deg, transparent, rgba(0,0,0,.9) 55%, #000)"><span class="sp" style="left: 22%; top: 30%; color: #fff; font-size: 30px; animation-delay: 0.0s">✦</span><span class="sp" style="left: 36%; top: 62%; color: #fff; font-size: 18px; animation-delay: 0.6s">✦</span><span class="sp" style="left: 47%; top: 24%; color: #fff; font-size: 24px; animation-delay: 1.1s">✦</span><span class="sp" style="left: 61%; top: 70%; color: #fff; font-size: 20px; animation-delay: 1.6s">✦</span><span class="sp" style="left: 72%; top: 34%; color: #fff; font-size: 34px; animation-delay: 0.3s">✦</span><span class="sp" style="left: 80%; top: 58%; color: #fff; font-size: 16px; animation-delay: 2.0s">✦</span></div>
-<div style="position: absolute; left: 0; right: 0; bottom: 3%; display: flex; justify-content: center"><img class="pop" src="assets/logo.jpg" alt="Logo 50M$" style="width: min(74%, 880px); display: block; mix-blend-mode: screen"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 3%; display: flex; justify-content: center"><img class="pop" src="assets/logot.png" alt="Logo 50M$" style="width: min(74%, 880px); display: block"></div>
 <span style="position: absolute; left: 22px; top: 22px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.92); color: #0A0A0A; font-size: 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase"><span style="animation: blink 1s infinite; color: #D00000">●</span> Cash flow · live</span>
 <span style="position: absolute; right: 26px; top: 20px; max-width: 60%; text-align: right; color: #fff; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(20px, 3vw, 44px); line-height: 1.05; text-shadow: 0 2px 20px rgba(0,0,0,.7)">Levný web je ten nejdražší.</span>
 </div>
@@ -184,7 +185,7 @@ a{color:#555}a:hover{color:#000}
 
 <script>
 document.addEventListener('mousemove',function(e){var p=e.target&&e.target.closest?e.target.closest('.ph'):null;if(!p)return;var r=p.getBoundingClientRect();p.style.setProperty('--lx',(e.clientX-r.left)+'px');p.style.setProperty('--ly',(e.clientY-r.top)+'px');});
-document.querySelectorAll('video').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});
+document.querySelectorAll('video').forEach(function(v){v.muted=true;var go=function(){var p=v.play();if(p&&p.catch)p.catch(function(){});};go();if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)go();else v.pause();});},{threshold:0.05}).observe(v);}});
 </script>
 </body>
 </html>
