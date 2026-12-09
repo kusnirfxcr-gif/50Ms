@@ -36,6 +36,8 @@ a{color:#555}a:hover{color:#000}
 .ph{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}@keyframes glint{0%,84%{transform:translateX(-300%) skewX(-18deg)}100%{transform:translateX(1000%) skewX(-18deg)}}@keyframes par{from{translate:0 70px}to{translate:0 -70px}}
 .ph::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.ph::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.24),transparent 55%);mix-blend-mode:soft-light}.ph:hover::after{opacity:1}.ph:hover{transform:translateY(-6px) scale(1.03) rotate(0deg)!important;box-shadow:0 30px 70px rgba(0,0,0,.3);z-index:5}.ph img{transition:transform .8s}.ph:hover img{transform:scale(1.05)}
 .fi:focus{border-color:#0A0A0A!important;background:#fff!important}.fi[aria-invalid="true"]{border-color:#C2410C!important}
+.lt{color:#0A0A0A}.lt[data-on]{color:#fff}
+@media (max-width:640px){header{flex-wrap:nowrap!important;gap:10px!important;padding:10px 14px!important}header nav{gap:0!important;flex-wrap:nowrap!important}header nav>a.btn{display:none!important}header img{height:34px!important}header a[href="#top"]{padding:3px 10px!important;border-radius:12px!important}.lt{padding:9px 10px!important;font-size:10px!important;letter-spacing:.06em!important}}
 .cb:hover{background:#F2F2F0!important;color:#0A0A0A!important}
 .inv{transition:background .3s,color .3s,transform .3s}.inv:hover{background:#0A0A0A!important;color:#fff!important;transform:translateY(-8px) rotate(0deg)!important}.inv:hover *{color:#fff!important}
 @supports (animation-timeline:view()){.fl{animation:fl 6s ease-in-out infinite,par linear both;animation-timeline:auto,view()}.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.zm img,.zm video{animation:zm linear both;animation-timeline:view();animation-range:entry 0% cover 60%}.kl{animation:kl linear both;animation-timeline:view()}.kr{animation:kr linear both;animation-timeline:view()}.bar{animation:grow linear both;animation-timeline:scroll(root)}}
@@ -45,15 +47,19 @@ a{color:#555}a:hover{color:#000}
 <body>
 
 
-<div style="background: #fff; color: #0A0A0A; font-family: Inter, system-ui, sans-serif; overflow: hidden; position: relative">
+<div style="background: #fff; color: #0A0A0A; font-family: Inter, system-ui, sans-serif; overflow: clip; position: relative">
 <div class="bar" style="position: fixed; top: 0; left: 0; right: 0; height: 4px; background: #0A0A0A; transform-origin: left; transform: scaleX(0); z-index: 30"></div>
 <div aria-hidden="true" style="background: #0A0A0A; color: #fff; padding: 11px 0; overflow: hidden; white-space: nowrap; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: .16em"><div style="display: inline-block; animation: mq 22s linear infinite"><span>Místa na [MĚSÍC] mizí ✦ Kdo váhá, platí víc ✦ Tvoje konkurence už píše ✦ 50M$ ✦ Levný web je ten nejdražší ✦ Stay iced ✦ </span><span>Místa na [MĚSÍC] mizí ✦ Kdo váhá, platí víc ✦ Tvoje konkurence už píše ✦ 50M$ ✦ Levný web je ten nejdražší ✦ Stay iced ✦ </span></div></div>
 <header style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px clamp(20px, 5vw, 72px); background: rgba(255,255,255,.97); border-bottom: 1px solid #E4E4E7">
 <a href="#top" style="display: block; background: #000; border-radius: 16px; padding: 4px 14px"><img src="assets/logo.jpg" alt="Logo 50M$" style="height: 54px; display: block"></a>
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 30px; font-size: 13px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">
-<a class="nl" href="#lifestyle" style="padding: 12px 0">Lifestyle</a>
-<a class="nl" href="#prace" style="padding: 12px 0">Práce</a>
-<a class="nl" href="#sluzby" style="padding: 12px 0">Služby</a>
+<div data-lt="" style="position: relative; display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: #F4F4F5">
+<svg aria-hidden="true" width="0" height="0" style="position: absolute"><filter id="lt-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>
+<div aria-hidden="true" style="position: absolute; inset: 0; filter: url(#lt-goo); pointer-events: none"><span data-lt-a="" style="position: absolute; left: 0; top: 5px; bottom: 5px; width: 0; border-radius: 999px; background: #0A0A0A; opacity: 0; will-change: transform, width; transition: transform .38s cubic-bezier(.3,1.4,.5,1), width .38s cubic-bezier(.3,1.4,.5,1), opacity .3s"></span><span data-lt-b="" style="position: absolute; left: 0; top: 5px; bottom: 5px; width: 0; border-radius: 999px; background: #0A0A0A; opacity: 0; will-change: transform, width; transition: transform .8s cubic-bezier(.2,.9,.25,1), width .8s cubic-bezier(.2,.9,.25,1), opacity .3s"></span></div>
+<a class="lt" data-lt-tab="" href="#lifestyle" style="position: relative; z-index: 1; padding: 12px 18px; border-radius: 999px; text-decoration: none; transition: color .3s">Lifestyle</a>
+<a class="lt" data-lt-tab="" href="#prace" style="position: relative; z-index: 1; padding: 12px 18px; border-radius: 999px; text-decoration: none; transition: color .3s">Práce</a>
+<a class="lt" data-lt-tab="" href="#sluzby" style="position: relative; z-index: 1; padding: 12px 18px; border-radius: 999px; text-decoration: none; transition: color .3s">Služby</a>
+</div>
 <a class="btn" href="#kontakt" style="background: #0A0A0A; color: #fff; text-decoration: none; padding: 15px 24px; border-radius: 999px">Chci web $</a>
 </nav>
 </header>
@@ -317,6 +323,40 @@ done.querySelector('button').focus();
 .catch(function () { msg.textContent = 'Odeslání se nepovedlo. Zkus to prosím znovu za chvíli.'; })
 .then(function () { send.disabled = false; send.textContent = 'Odeslat $'; });
 });
+})();
+
+(function () {
+var g = document.querySelector('[data-lt]');
+if (!g || g.__lt) return; g.__lt = true;
+var a = g.querySelector('[data-lt-a]'), b = g.querySelector('[data-lt-b]');
+var tabs = [].slice.call(g.querySelectorAll('[data-lt-tab]'));
+var active = null, hover = null;
+function place(t) {
+tabs.forEach(function (x) { if (x === t) x.setAttribute('data-on', ''); else x.removeAttribute('data-on'); });
+if (!t) { a.style.opacity = b.style.opacity = '0'; return; }
+var x = t.offsetLeft, w = t.offsetWidth;
+[a, b].forEach(function (p) { p.style.opacity = '1'; p.style.width = w + 'px'; p.style.transform = 'translateX(' + x + 'px)'; });
+}
+function show() { place(hover || active); }
+tabs.forEach(function (t) {
+t.addEventListener('mouseenter', function () { hover = t; show(); });
+t.addEventListener('focus', function () { hover = t; show(); });
+t.addEventListener('blur', function () { hover = null; show(); });
+t.addEventListener('click', function () { active = t; hover = null; show(); });
+});
+g.addEventListener('mouseleave', function () { hover = null; show(); });
+if ('IntersectionObserver' in window) {
+var vis = {};
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) { vis[e.target.id] = e.isIntersecting; });
+var hit = null;
+tabs.forEach(function (t) { var id = t.getAttribute('href').slice(1); if (vis[id]) hit = t; });
+active = hit; if (!hover) show();
+}, { rootMargin: '-40% 0px -55% 0px' });
+tabs.forEach(function (t) { var s = document.getElementById(t.getAttribute('href').slice(1)); if (s) io.observe(s); });
+}
+window.addEventListener('resize', show);
+show();
 })();
 
 document.addEventListener('mousemove',function(e){var p=e.target&&e.target.closest?e.target.closest('.ph'):null;if(!p)return;var r=p.getBoundingClientRect();p.style.setProperty('--lx',(e.clientX-r.left)+'px');p.style.setProperty('--ly',(e.clientY-r.top)+'px');});
