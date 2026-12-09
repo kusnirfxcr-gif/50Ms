@@ -35,6 +35,7 @@ a{color:#555}a:hover{color:#000}
 .nl{color:#0A0A0A;text-decoration:none;position:relative}.nl::after{content:'$';position:absolute;right:-14px;top:0;opacity:0;transition:opacity .2s,transform .2s;transform:translateY(8px)}.nl:hover{color:#0A0A0A}.nl:hover::after{opacity:1;transform:none}
 .ph{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}@keyframes glint{0%,84%{transform:translateX(-300%) skewX(-18deg)}100%{transform:translateX(1000%) skewX(-18deg)}}@keyframes par{from{translate:0 70px}to{translate:0 -70px}}
 .ph::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.ph::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.24),transparent 55%);mix-blend-mode:soft-light}.ph:hover::after{opacity:1}.ph:hover{transform:translateY(-6px) scale(1.03) rotate(0deg)!important;box-shadow:0 30px 70px rgba(0,0,0,.3);z-index:5}.ph img{transition:transform .8s}.ph:hover img{transform:scale(1.05)}
+.cb:hover{background:#F2F2F0!important;color:#0A0A0A!important}
 .inv{transition:background .3s,color .3s,transform .3s}.inv:hover{background:#0A0A0A!important;color:#fff!important;transform:translateY(-8px) rotate(0deg)!important}.inv:hover *{color:#fff!important}
 @supports (animation-timeline:view()){.fl{animation:fl 6s ease-in-out infinite,par linear both;animation-timeline:auto,view()}.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.zm img,.zm video{animation:zm linear both;animation-timeline:view();animation-range:entry 0% cover 60%}.kl{animation:kl linear both;animation-timeline:view()}.kr{animation:kr linear both;animation-timeline:view()}.bar{animation:grow linear both;animation-timeline:scroll(root)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -99,24 +100,25 @@ a{color:#555}a:hover{color:#000}
 <p class="rv" style="margin: 10px auto 0; max-width: 760px; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(26px, 3.4vw, 50px); line-height: 1.15">Peníze se dívají. Co uvidí na tvém webu?</p>
 </section>
 
-<section id="prace" style="position: relative; padding: clamp(72px, 9vw, 130px) clamp(20px, 5vw, 72px); background: #F4F4F5">
+<section id="prace" style="position: relative; padding: clamp(72px, 9vw, 130px) clamp(20px, 5vw, 72px); background: #0A0A0A">
 <div class="ph fl" style="--sd: 0.9s; --sdur: 8s; position: absolute; z-index: 1; right: -2%; top: -70px; width: clamp(100px, 15vw, 215px); --r: 5deg; transform: rotate(5deg); animation-delay: 0.0s; border: 7px solid #fff; box-shadow: 0 18px 50px rgba(0,0,0,.3); background: #0A0A0A"><img src="assets/gloves.jpg" alt="Tři ruce v černých rukavicích s hodinkami na sněhu" style="width: 100%; display: block"></div><div class="ph fl" style="--sd: 3.6s; --sdur: 11s; position: absolute; z-index: 3; left: 4%; bottom: -110px; width: clamp(80px, 10vw, 140px); --r: -9deg; transform: rotate(-9deg); animation-delay: 1.0s; border: 7px solid #fff; box-shadow: 0 18px 50px rgba(0,0,0,.3); background: #0A0A0A"><img src="assets/ghost.jpg" alt="Zlatý znak s kameny na karbonu" style="width: 100%; display: block"></div><img class="fl" src="assets/dollarc.png" alt="" aria-hidden="true" style="position: absolute; z-index: 1; right: 30%; top: 60px; width: clamp(44px, 6vw, 86px); --r: 12deg; animation-delay: 0.5s; filter: drop-shadow(0 16px 24px rgba(0,0,0,.35)); ">
-<div style="position: relative; z-index: 2; max-width: 1296px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(64px, 8vw, 120px)">
-<div class="rv" style="display: flex; flex-direction: column; gap: 12px"><div style="font-size: 13px; color: #52525B; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Hotová práce</div><h2 style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 800; font-size: clamp(38px, 6vw, 96px); line-height: 1">Tihle už <em style="font-weight: 500">svítí.</em></h2></div>
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px"><div class="ph zm" style="flex: 999 1 520px; min-width: 0; aspect-ratio: 1034 / 485; border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.22); background: #0A0A0A"><img src="assets/jd.jpg" alt="Náhled webu davidjacek.cz" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="rv" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-weight: 500; font-size: 84px; line-height: .9">01</div>
-<div style="font-size: 12px; color: #52525B; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Beauty & hair · Hrádek nad Nisou</div>
-<h3 style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 800; font-size: clamp(28px, 3vw, 42px); line-height: 1.08">JD Beauty Clinic &amp; JD Hair Clinic</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3F3F46">Dva salony Davida Jačka na jednom webu. Pleť a tělo, vlasy a trichologie, online dárkové poukazy.</p>
-<a class="nl" href="https://www.davidjacek.cz" style="align-self: flex-start; font-size: 14px; padding: 14px 0; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">davidjacek.cz ↗</a>
-</div></article>
-<article style="display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 48px"><div class="rv" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-weight: 500; font-size: 84px; line-height: .9">02</div>
-<div style="font-size: 12px; color: #52525B; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Reality · Pardubice</div>
-<h3 style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 800; font-size: clamp(28px, 3vw, 42px); line-height: 1.08">Dominik Hlaváček</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3F3F46">Osobní web realitního makléře. Prodej, koupě, pronájem, hypoteční kalkulačka a nabídky mimo trh.</p>
-<a class="nl" href="https://www.dominikhlavacek.cz" style="align-self: flex-start; font-size: 14px; padding: 14px 0; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">dominikhlavacek.cz ↗</a>
-</div><div class="ph zm" style="flex: 999 1 520px; min-width: 0; aspect-ratio: 1034 / 485; border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.22); background: #0A0A0A"><img src="assets/dh.jpg" alt="Náhled webu dominikhlavacek.cz" style="width: 100%; height: 100%; object-fit: cover; display: block"></div></article>
+<div data-car-root="" style="position: relative; z-index: 2; max-width: 1296px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 12px"><div style="font-size: 13px; color: #A1A1AA; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Hotová práce</div><h2 style="margin: 0; color: #F2F2F0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 800; font-size: clamp(38px, 6vw, 96px); line-height: 1">Tihle už <em style="font-weight: 500">svítí.</em></h2></div>
+<div data-car-stage="" tabindex="0" aria-roledescription="karusel" aria-label="Ukázky webů" style="position: relative; height: clamp(250px, 44vw, 620px); perspective: 1600px; perspective-origin: 50% 50%; transform-style: preserve-3d; border-radius: 24px; background: #000; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; outline-offset: 4px">
+<a data-car-card="" href="https://www.davidjacek.cz" target="_blank" rel="noopener" data-title="JD Beauty & Hair Clinic / 50M$" data-tags="{Rozcestník, Dva weby v jednom, Online poukazy}" style="position: absolute; left: 50%; top: 50%; width: clamp(240px, 58%, 860px); aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #111; box-shadow: 0 40px 90px rgba(0,0,0,.6); transform: translate(-50%,-50%) translate3d(0%,0,0); opacity: 1; transition: transform 1s cubic-bezier(.16,1,.3,1), opacity .8s, filter 1s; will-change: transform; display: block"><img src="assets/jd.jpg" alt="Náhled webu davidjacek.cz" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none"></a><a data-car-card="" href="https://www.davidjacek.cz/beauty" target="_blank" rel="noopener" data-title="JD Beauty Clinic / 50M$" data-tags="{Webdesign, Animované pozadí, Rezervace}" style="position: absolute; left: 50%; top: 50%; width: clamp(240px, 58%, 860px); aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #111; box-shadow: 0 40px 90px rgba(0,0,0,.6); transform: translate(-50%,-50%) translate3d(78%,0,0); opacity: 1; transition: transform 1s cubic-bezier(.16,1,.3,1), opacity .8s, filter 1s; will-change: transform; display: block"><img src="assets/jdb.jpg" alt="Web JD Beauty Clinic – úvod: Krásná pleť bez jehel" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none"></a><a data-car-card="" href="https://www.davidjacek.cz/hair" target="_blank" rel="noopener" data-title="JD Hair Clinic / 50M$" data-tags="{Webdesign, Tmavý luxus, Ceník služeb}" style="position: absolute; left: 50%; top: 50%; width: clamp(240px, 58%, 860px); aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #111; box-shadow: 0 40px 90px rgba(0,0,0,.6); transform: translate(-50%,-50%) translate3d(156%,0,0); opacity: 0; transition: transform 1s cubic-bezier(.16,1,.3,1), opacity .8s, filter 1s; will-change: transform; display: block"><img src="assets/jdh.jpg" alt="Web JD Hair Clinic – úvod s nabídkou služeb" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none"></a><a data-car-card="" href="https://www.dominikhlavacek.cz" target="_blank" rel="noopener" data-title="Dominik Hlaváček Reality / 50M$" data-tags="{Video hero, Scroll animace, Webdesign}" style="position: absolute; left: 50%; top: 50%; width: clamp(240px, 58%, 860px); aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #111; box-shadow: 0 40px 90px rgba(0,0,0,.6); transform: translate(-50%,-50%) translate3d(234%,0,0); opacity: 0; transition: transform 1s cubic-bezier(.16,1,.3,1), opacity .8s, filter 1s; will-change: transform; display: block"><img src="assets/dh.jpg" alt="Náhled webu dominikhlavacek.cz" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none"></a><a data-car-card="" href="https://www.dominikhlavacek.cz/#sluzby" target="_blank" rel="noopener" data-title="Dominik Hlaváček Reality / 50M$" data-tags="{3D klíče, Scroll animace, Služby}" style="position: absolute; left: 50%; top: 50%; width: clamp(240px, 58%, 860px); aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #111; box-shadow: 0 40px 90px rgba(0,0,0,.6); transform: translate(-50%,-50%) translate3d(312%,0,0); opacity: 0; transition: transform 1s cubic-bezier(.16,1,.3,1), opacity .8s, filter 1s; will-change: transform; display: block"><img src="assets/dhs.jpg" alt="Web Dominika Hlaváčka – sekce služeb se 3D klíči" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none"></a><a data-car-card="" href="https://www.dominikhlavacek.cz/#hypoteka" target="_blank" rel="noopener" data-title="Dominik Hlaváček Reality / 50M$" data-tags="{Hypoteční kalkulačka, Interakce, 3D}" style="position: absolute; left: 50%; top: 50%; width: clamp(240px, 58%, 860px); aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #111; box-shadow: 0 40px 90px rgba(0,0,0,.6); transform: translate(-50%,-50%) translate3d(390%,0,0); opacity: 0; transition: transform 1s cubic-bezier(.16,1,.3,1), opacity .8s, filter 1s; will-change: transform; display: block"><img src="assets/dhh.jpg" alt="Web Dominika Hlaváčka – hypoteční kalkulačka" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none"></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px">
+<div data-car-info="" style="display: flex; flex-direction: column; gap: 14px; min-width: 0; flex: 1 1 420px; transition: opacity .3s, transform .3s">
+<h3 data-car-title="" style="margin: 0; color: #F2F2F0; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.1">JD Beauty & Hair Clinic / 50M$</h3>
+<p data-car-tags="" style="margin: 0; color: #8E8E96; font-family: Inter, system-ui, sans-serif; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.4">{Rozcestník, Dva weby v jednom, Online poukazy}</p>
+</div>
+<div style="display: flex; align-items: center; gap: 16px">
+<span data-car-count="" style="color: #A1A1AA; font-size: 13px; min-width: 64px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">01 / 06</span>
+<button class="cb" data-car-prev="" type="button" aria-label="Předchozí web" style="display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; border: 2px solid #F2F2F0; background: transparent; color: #F2F2F0; cursor: pointer; transition: background .25s, color .25s"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button class="cb" data-car-next="" type="button" aria-label="Další web" style="display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; border: 2px solid #F2F2F0; background: transparent; color: #F2F2F0; cursor: pointer; transition: background .25s, color .25s"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+</div>
+<a class="btn w" href="#kontakt" style="align-self: flex-start; border: 2px solid #F2F2F0; color: #F2F2F0; text-decoration: none; padding: 20px 34px; border-radius: 999px; font-size: 14px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Chci taky takový web $</a>
 </div>
 </section>
 
@@ -176,6 +178,63 @@ a{color:#555}a:hover{color:#000}
 
 
 <script>
+(function () {
+var root = document.querySelector('[data-car-root]');
+if (!root || root.__car) return; root.__car = true;
+var stage = root.querySelector('[data-car-stage]');
+var cards = [].slice.call(root.querySelectorAll('[data-car-card]'));
+var title = root.querySelector('[data-car-title]');
+var tags = root.querySelector('[data-car-tags]');
+var count = root.querySelector('[data-car-count]');
+var info = root.querySelector('[data-car-info]');
+var n = cards.length, cur = 0, timer = null, hover = false;
+function off(i) { var d = i - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; }
+function render() {
+cards.forEach(function (c, i) {
+var d = off(i), a = Math.abs(d);
+var x = d * 78, z = -a * 160, r = d === 0 ? 0 : (d > 0 ? -52 : 52);
+c.style.transform = 'translate(-50%,-50%) translate3d(' + x + '%,0,' + z + 'px) rotateY(' + r + 'deg)';
+c.style.opacity = a > 1.5 ? '0' : '1';
+c.style.zIndex = String(10 - a);
+c.style.pointerEvents = a > 1.5 ? 'none' : 'auto';
+c.style.filter = d === 0 ? 'none' : 'brightness(.55)';
+c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+c.tabIndex = d === 0 ? 0 : -1;
+});
+var c = cards[cur];
+info.style.opacity = '0'; info.style.transform = 'translateY(12px)';
+setTimeout(function () {
+title.textContent = c.getAttribute('data-title');
+tags.textContent = c.getAttribute('data-tags');
+count.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+info.style.opacity = '1'; info.style.transform = 'none';
+}, 220);
+}
+function go(i) { cur = (i % n + n) % n; render(); }
+function next() { go(cur + 1); }
+function prev() { go(cur - 1); }
+function auto() { clearInterval(timer); timer = setInterval(function () { if (!hover && !document.hidden) next(); }, 5000); }
+root.querySelector('[data-car-next]').addEventListener('click', function () { next(); auto(); });
+root.querySelector('[data-car-prev]').addEventListener('click', function () { prev(); auto(); });
+stage.addEventListener('mouseenter', function () { hover = true; });
+stage.addEventListener('mouseleave', function () { hover = false; });
+stage.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { next(); auto(); } if (e.key === 'ArrowLeft') { prev(); auto(); } });
+var sx = null, moved = false;
+stage.addEventListener('pointerdown', function (e) { sx = e.clientX; moved = false; stage.style.cursor = 'grabbing'; });
+window.addEventListener('pointerup', function (e) {
+if (sx === null) return; var dx = e.clientX - sx; sx = null; stage.style.cursor = 'grab';
+if (Math.abs(dx) > 40) { moved = true; if (dx < 0) next(); else prev(); auto(); }
+});
+cards.forEach(function (c, i) {
+c.addEventListener('dragstart', function (e) { e.preventDefault(); });
+c.addEventListener('click', function (e) {
+if (moved) { e.preventDefault(); moved = false; return; }
+if (i !== cur) { e.preventDefault(); go(i); auto(); }
+});
+});
+render(); auto();
+})();
+
 document.addEventListener('mousemove',function(e){var p=e.target&&e.target.closest?e.target.closest('.ph'):null;if(!p)return;var r=p.getBoundingClientRect();p.style.setProperty('--lx',(e.clientX-r.left)+'px');p.style.setProperty('--ly',(e.clientY-r.top)+'px');});
 document.querySelectorAll('video').forEach(function(v){v.muted=true;var go=function(){var p=v.play();if(p&&p.catch)p.catch(function(){});};go();if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)go();else v.pause();});},{threshold:0.05}).observe(v);}});
 </script>
