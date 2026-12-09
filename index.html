@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/logo.jpg">
 <link rel="preload" as="image" href="assets/poster.jpg">
 
+<script type="module" src="assets/boulder.js"></script>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Rubik+Distressed&family=New+Rocker&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Permanent+Marker&display=swap">
 <style>
@@ -36,7 +37,7 @@ a{color:#555}a:hover{color:#000}
 .ph{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}@keyframes glint{0%,84%{transform:translateX(-300%) skewX(-18deg)}100%{transform:translateX(1000%) skewX(-18deg)}}@keyframes par{from{translate:0 70px}to{translate:0 -70px}}
 .ph::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.ph::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.24),transparent 55%);mix-blend-mode:soft-light}.ph:hover::after{opacity:1}.ph:hover{transform:translateY(-6px) scale(1.03) rotate(0deg)!important;box-shadow:0 30px 70px rgba(0,0,0,.3);z-index:5}.ph img{transition:transform .8s}.ph:hover img{transform:scale(1.05)}
 .fi:focus{border-color:#0A0A0A!important;background:#fff!important}.fi[aria-invalid="true"]{border-color:#C2410C!important}
-.lt{color:#0A0A0A}body{font-synthesis:none}h1 em,h2 em,h3 em,h1 i,h2 i{font-family:'New Rocker',Georgia,serif;font-style:normal;text-transform:none;letter-spacing:0;font-weight:400}
+.lt{color:#0A0A0A}.dk{background:#0A0A0A!important;color:#F2F2F0!important}.dk,.dk section,.dk header,.dk footer{transition:background-color .6s,color .6s}.dk [style*="background: #fff"]:not(.btn),.dk [style*="background: #FAFAFA"]:not(.btn){background-color:#0A0A0A!important}.dk header{background:rgba(10,10,10,.94)!important;border-color:#27272A!important}.dk [style*="background: #F4F4F5"]{background-color:#141416!important}.dk [style*="color: #0A0A0A"]:not(.btn){color:#F2F2F0!important}.dk [style*="color: #3F3F46"],.dk [style*="color: #52525B"],.dk [style*="color: #71717A"],.dk [style*="color: #27272A"]{color:#A1A1AA!important}.dk [style*="#E4E4E7"],.dk [style*="#D4D4D8"]{border-color:#27272A!important}.dk [style*="border-bottom: 1px solid #0A0A0A"],.dk [style*="border: 2px solid #0A0A0A"]{border-color:#F2F2F0!important}.dk .btn[style*="background: #0A0A0A"]{background:#F2F2F0!important;color:#0A0A0A!important}.dk .btn.w[style*="border: 2px solid #0A0A0A"]{color:#F2F2F0!important}.dk [data-lt-a],.dk [data-lt-b]{background:#F2F2F0!important}.dk .lt{color:#F2F2F0}.dk .lt[data-on]{color:#0A0A0A}.dk .fi{background:#141416!important;color:#F2F2F0!important;border-color:#27272A!important}.dk .fi:focus{border-color:#F2F2F0!important}.dk h1,.dk h2,.dk h3{color:#F2F2F0}.dk [data-form-card]{background:#0F0F11!important}.dk .tgw a{color:#A1A1AA}.dk.dk a.btn[style*="position: fixed"],.dk.dk .dk a.btn[style*="position: fixed"] *:not([style*="#0A8F3C"]){color:#0A0A0A!important}.dk.dk.dk [style*="background: rgba(255,255,255,.92)"],.dk.dk.dk [style*="background: rgba(255,255,255,.92)"] *:not([style*="#D00000"]){color:#0A0A0A!important}body{font-synthesis:none}h1 em,h2 em,h3 em,h1 i,h2 i{font-family:'New Rocker',Georgia,serif;font-style:normal;text-transform:none;letter-spacing:0;font-weight:400}
 .lt[data-on]{color:#fff}
 @media (max-width:640px){header{flex-wrap:nowrap!important;gap:10px!important;padding:10px 14px!important}header nav{gap:0!important;flex-wrap:nowrap!important}header nav>a.btn{display:none!important}header img{height:34px!important}header a[href="#top"]{padding:3px 10px!important;border-radius:12px!important}h1,h2{position:relative;z-index:6}.hq{display:none!important}.lt{padding:9px 10px!important;font-size:10px!important;letter-spacing:.06em!important}}
 .cb:hover{background:#F2F2F0!important;color:#0A0A0A!important}
@@ -48,7 +49,7 @@ a{color:#555}a:hover{color:#000}
 <body>
 
 
-<div style="background: #fff; color: #0A0A0A; font-family: Inter, system-ui, sans-serif; overflow: clip; position: relative">
+<div data-theme-root="" style="background: #fff; color: #0A0A0A; font-family: Inter, system-ui, sans-serif; overflow: clip; position: relative">
 <div class="bar" style="position: fixed; top: 0; left: 0; right: 0; height: 4px; background: #0A0A0A; transform-origin: left; transform: scaleX(0); z-index: 30"></div>
 <div aria-hidden="true" style="background: #0A0A0A; color: #fff; padding: 11px 0; overflow: hidden; white-space: nowrap; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: .16em"><div style="display: inline-block; animation: mq 22s linear infinite"><span>Místa na [MĚSÍC] mizí ✦ Kdo váhá, platí víc ✦ Tvoje konkurence už píše ✦ 50M$ ✦ Levný web je ten nejdražší ✦ Stay iced ✦ </span><span>Místa na [MĚSÍC] mizí ✦ Kdo váhá, platí víc ✦ Tvoje konkurence už píše ✦ 50M$ ✦ Levný web je ten nejdražší ✦ Stay iced ✦ </span></div></div>
 <header style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px clamp(20px, 5vw, 72px); background: rgba(255,255,255,.97); border-bottom: 1px solid #E4E4E7">
@@ -83,6 +84,7 @@ a{color:#555}a:hover{color:#000}
 <a class="btn" href="#kontakt" style="background: #0A0A0A; color: #fff; text-decoration: none; padding: 21px 34px; border-radius: 999px">Zabrat si místo $</a>
 <a class="btn w" href="#prace" style="border: 2px solid #0A0A0A; color: #0A0A0A; text-decoration: none; padding: 19px 34px; border-radius: 999px">Ukaž weby</a>
 </div>
+<div class="tgw" style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 6px"><tg-boulder fill="0.92" role="switch" aria-label="Přepnout tmavý režim webu" style="display: block; width: 260px; height: 159px; cursor: pointer; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.25)"></tg-boulder><span style="font-size: 11px; color: #52525B; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Night mode · toggle by <a href="https://zerowing.in/toggles/" style="color: #52525B">zerowing</a></span></div>
 </div>
 </div>
 </section>
@@ -358,6 +360,23 @@ tabs.forEach(function (t) { var s = document.getElementById(t.getAttribute('href
 }
 window.addEventListener('resize', show);
 show();
+})();
+
+(function () {
+var root = document.querySelector('[data-theme-root]');
+var t = document.querySelector('tg-boulder');
+if (!root || root.__th) return; root.__th = true;
+function set(d) {
+root.classList.toggle('dk', d);
+try { localStorage.setItem('50m-dark', d ? '1' : '0'); } catch (e) {}
+}
+var saved = false;
+try { saved = localStorage.getItem('50m-dark') === '1'; } catch (e) {}
+if (saved) {
+set(true);
+if (t && window.customElements) customElements.whenDefined('tg-boulder').then(function () { t.checked = true; });
+}
+if (t) t.addEventListener('change', function (e) { set(!!(e.detail && e.detail.checked)); });
 })();
 
 document.addEventListener('mousemove',function(e){var p=e.target&&e.target.closest?e.target.closest('.ph'):null;if(!p)return;var r=p.getBoundingClientRect();p.style.setProperty('--lx',(e.clientX-r.left)+'px');p.style.setProperty('--ly',(e.clientY-r.top)+'px');});
