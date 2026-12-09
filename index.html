@@ -35,6 +35,7 @@ a{color:#555}a:hover{color:#000}
 .nl{color:#0A0A0A;text-decoration:none;position:relative}.nl::after{content:'$';position:absolute;right:-14px;top:0;opacity:0;transition:opacity .2s,transform .2s;transform:translateY(8px)}.nl:hover{color:#0A0A0A}.nl:hover::after{opacity:1;transform:none}
 .ph{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}@keyframes glint{0%,84%{transform:translateX(-300%) skewX(-18deg)}100%{transform:translateX(1000%) skewX(-18deg)}}@keyframes par{from{translate:0 70px}to{translate:0 -70px}}
 .ph::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.ph::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.24),transparent 55%);mix-blend-mode:soft-light}.ph:hover::after{opacity:1}.ph:hover{transform:translateY(-6px) scale(1.03) rotate(0deg)!important;box-shadow:0 30px 70px rgba(0,0,0,.3);z-index:5}.ph img{transition:transform .8s}.ph:hover img{transform:scale(1.05)}
+.fi:focus{border-color:#0A0A0A!important;background:#fff!important}.fi[aria-invalid="true"]{border-color:#C2410C!important}
 .cb:hover{background:#F2F2F0!important;color:#0A0A0A!important}
 .inv{transition:background .3s,color .3s,transform .3s}.inv:hover{background:#0A0A0A!important;color:#fff!important;transform:translateY(-8px) rotate(0deg)!important}.inv:hover *{color:#fff!important}
 @supports (animation-timeline:view()){.fl{animation:fl 6s ease-in-out infinite,par linear both;animation-timeline:auto,view()}.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.zm img,.zm video{animation:zm linear both;animation-timeline:view();animation-range:entry 0% cover 60%}.kl{animation:kl linear both;animation-timeline:view()}.kr{animation:kr linear both;animation-timeline:view()}.bar{animation:grow linear both;animation-timeline:scroll(root)}}
@@ -161,11 +162,36 @@ a{color:#555}a:hover{color:#000}
 <div style="position: relative; font-size: 13px; padding: 9px 16px; border-radius: 999px; border: 1px solid #fff; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase"><span style="animation: blink 1s infinite">●</span> Na [MĚSÍC] zbývá [POČET] míst</div>
 <h2 style="position: relative; z-index: 2; margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 800; font-size: clamp(40px, 7vw, 112px); line-height: .98">Místa mizí. <em style="font-weight: 500">Buď rychlejší než ostatní.</em></h2>
 <p style="position: relative; margin: 0; max-width: 600px; font-size: 19px; line-height: 1.6; color: #D4D4D8">Kdo napíše první, jde první. Ostatní se dívají, jak to vypadá u konkurence.</p>
-<a class="btn w" href="mailto:[VÁŠ E-MAIL]" style="background: #fff; color: #0A0A0A; text-decoration: none; padding: 24px 42px; border-radius: 999px; font-size: 17px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">[VÁŠ E-MAIL]</a>
-<div style="position: relative; font-size: 14px; color: #D4D4D8; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">nebo volej: [VÁŠ TELEFON]</div>
+<button class="btn w" type="button" data-open-form="" style="border: none; cursor: pointer; background: #fff; color: #0A0A0A; text-decoration: none; padding: 24px 42px; border-radius: 999px; font-size: 17px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Nechat kontakt $</button>
 </div>
 </section>
 <a class="btn w" href="#kontakt" style="position: fixed; right: 18px; bottom: 18px; z-index: 25; display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; background: #fff; border: 2px solid #0A0A0A; border-radius: 999px; box-shadow: 0 14px 40px rgba(0,0,0,.28); text-decoration: none; color: #0A0A0A"><img src="assets/avatar.jpg" alt="Profilový obrázek 50M$" style="width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: 50% 60%; display: block; border: 2px solid #0A0A0A"><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Archivo Black', sans-serif; font-size: 17px; line-height: 1">50M$</span><span style="font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase"><span style="color: #0A8F3C; animation: blink 1.2s infinite">●</span> online · napiš</span></span></a>
+<div data-form-modal="" role="dialog" aria-modal="true" aria-labelledby="fm-title" style="position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(10,10,10,.6); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s">
+<div data-form-card="" style="position: relative; width: min(100%, 560px); max-height: calc(100vh - 40px); overflow: auto; box-sizing: border-box; background: #fff; color: #0A0A0A; border-radius: 28px; padding: clamp(28px, 4vw, 44px); box-shadow: 0 40px 120px rgba(0,0,0,.45); transform: translateY(30px) scale(.97); transition: transform .35s cubic-bezier(.16,1,.3,1)">
+<button data-form-close="" type="button" aria-label="Zavřít" style="position: absolute; right: 16px; top: 16px; width: 44px; height: 44px; border: none; border-radius: 50%; background: #F4F4F5; color: #0A0A0A; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div data-form-box="" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-right: 40px"><div style="font-size: 12px; color: #52525B; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase"><span style="color: #0A8F3C">●</span> Ozveme se ti</div>
+<h2 id="fm-title" style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 800; font-size: clamp(30px, 4vw, 42px); line-height: 1.05">Chceš web? <em style="font-weight: 500">Nech nám kontakt.</em></h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3F3F46">Stačí e-mail nebo telefon. Ozveme se a domluvíme, co potřebuješ.</p></div>
+<form data-endpoint="" novalidate="" style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #52525B; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase"><span>Jméno <span style="text-transform: none; letter-spacing: 0; font-weight: 400">(nepovinné)</span></span><input class="fi" name="jmeno" type="text" autocomplete="name" style="width: 100%; box-sizing: border-box; padding: 16px 18px; border: 2px solid #E4E4E7; border-radius: 14px; background: #FAFAFA; color: #0A0A0A; font-family: Inter, system-ui, sans-serif; font-size: 17px; letter-spacing: 0; text-transform: none; font-weight: 400; outline: none; transition: border-color .2s, background .2s"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #52525B; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase"><span>E-mail nebo telefon *</span><input class="fi" name="kontakt" type="text" inputmode="email" autocomplete="email" required="" aria-describedby="fm-err" style="width: 100%; box-sizing: border-box; padding: 16px 18px; border: 2px solid #E4E4E7; border-radius: 14px; background: #FAFAFA; color: #0A0A0A; font-family: Inter, system-ui, sans-serif; font-size: 17px; letter-spacing: 0; text-transform: none; font-weight: 400; outline: none; transition: border-color .2s, background .2s"></label>
+<div id="fm-err" data-form-err="" role="alert" style="margin-top: -8px; min-height: 0; font-size: 14px; color: #C2410C"></div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #52525B; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase"><span>Co potřebuješ? <span style="text-transform: none; letter-spacing: 0; font-weight: 400">(nepovinné)</span></span><textarea class="fi" name="zprava" rows="3" style="width: 100%; box-sizing: border-box; padding: 16px 18px; border: 2px solid #E4E4E7; border-radius: 14px; background: #FAFAFA; color: #0A0A0A; font-family: Inter, system-ui, sans-serif; font-size: 17px; letter-spacing: 0; text-transform: none; font-weight: 400; outline: none; transition: border-color .2s, background .2s; resize: vertical"></textarea></label>
+<input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+<button data-form-send="" class="btn" type="submit" style="margin-top: 4px; padding: 20px 28px; border: none; border-radius: 999px; background: #0A0A0A; color: #fff; font-size: 15px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Odeslat $</button>
+<div data-form-msg="" role="status" style="font-size: 14px; line-height: 1.5; color: #C2410C"></div>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #71717A">Údaje použijeme jen k tomu, abychom se ti ozvali.</p>
+</form>
+</div>
+<div data-form-done="" style="display: none; flex-direction: column; align-items: flex-start; gap: 18px; padding: 10px 0">
+<div style="width: 64px; height: 64px; border-radius: 50%; background: #0A0A0A; color: #fff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 800; font-size: 38px; line-height: 1.05">Díky, máme to.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3F3F46">Brzy se ti ozveme.</p>
+<button data-form-close="" type="button" class="btn" style="padding: 18px 28px; border: none; border-radius: 999px; background: #0A0A0A; color: #fff; font-size: 14px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Zavřít</button>
+</div>
+</div>
+</div>
 <footer style="display: flex; flex-direction: column; gap: 22px; padding: 36px clamp(20px, 5vw, 72px) 44px; border-top: 1px solid #E4E4E7">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">
 <span style="display: block; background: #000; border-radius: 18px; padding: 6px 18px"><img src="assets/logo.jpg" alt="Logo 50M$" style="height: 76px; display: block"></span>
@@ -233,6 +259,64 @@ if (i !== cur) { e.preventDefault(); go(i); auto(); }
 });
 });
 render(); auto();
+})();
+
+(function () {
+var m = document.querySelector('[data-form-modal]');
+if (!m || m.__f) return; m.__f = true;
+var form = m.querySelector('form'), box = m.querySelector('[data-form-box]'), done = m.querySelector('[data-form-done]');
+var err = m.querySelector('[data-form-err]'), msg = m.querySelector('[data-form-msg]'), send = m.querySelector('[data-form-send]');
+var contact = form.querySelector('[name=kontakt]'), last = null;
+function open(e) {
+if (e) e.preventDefault();
+last = document.activeElement;
+box.style.display = 'flex'; done.style.display = 'none'; msg.textContent = ''; err.textContent = '';
+m.style.display = 'flex';
+requestAnimationFrame(function () { m.style.opacity = '1'; m.querySelector('[data-form-card]').style.transform = 'none'; });
+setTimeout(function () { form.querySelector('input').focus(); }, 60);
+}
+function close() {
+m.style.opacity = '0'; m.querySelector('[data-form-card]').style.transform = 'translateY(30px) scale(.97)';
+setTimeout(function () { m.style.display = 'none'; if (last && last.focus) last.focus(); }, 250);
+}
+document.querySelectorAll('[data-open-form], a[href="#kontakt"]').forEach(function (b) { b.addEventListener('click', open); });
+m.querySelectorAll('[data-form-close]').forEach(function (b) { b.addEventListener('click', close); });
+m.addEventListener('click', function (e) { if (e.target === m) close(); });
+m.addEventListener('keydown', function (e) {
+if (e.key === 'Escape') close();
+if (e.key === 'Tab') {
+var f = [].slice.call(m.querySelectorAll('input:not([tabindex="-1"]), textarea, button')).filter(function (x) { return x.offsetParent !== null; });
+if (!f.length) return;
+if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+}
+});
+function valid(v) {
+v = v.trim();
+if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return true;
+var d = v.replace(/[\s\-().]/g, '');
+return /^\+?\d{9,15}$/.test(d);
+}
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+err.textContent = ''; msg.textContent = '';
+if (!valid(contact.value)) { err.textContent = 'Napiš platný e-mail nebo telefonní číslo.'; contact.setAttribute('aria-invalid', 'true'); contact.focus(); return; }
+contact.removeAttribute('aria-invalid');
+if (form.querySelector('[name=_honey]').value) return;
+var ep = form.getAttribute('data-endpoint');
+if (!ep) { msg.textContent = 'Formulář zatím není napojený na e-mail, zprávu se nepodařilo odeslat.'; return; }
+send.disabled = true; send.textContent = 'Odesílám…';
+var data = { jmeno: form.querySelector('[name=jmeno]').value, kontakt: contact.value, zprava: form.querySelector('[name=zprava]').value, _subject: 'Nový kontakt z webu 50M$', _template: 'table', _captcha: 'false' };
+fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+.then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+.then(function (r) {
+if (!r.ok || String(r.j.success) === 'false') throw new Error();
+form.reset(); box.style.display = 'none'; done.style.display = 'flex';
+done.querySelector('button').focus();
+})
+.catch(function () { msg.textContent = 'Odeslání se nepovedlo. Zkus to prosím znovu za chvíli.'; })
+.then(function () { send.disabled = false; send.textContent = 'Odeslat $'; });
+});
 })();
 
 document.addEventListener('mousemove',function(e){var p=e.target&&e.target.closest?e.target.closest('.ph'):null;if(!p)return;var r=p.getBoundingClientRect();p.style.setProperty('--lx',(e.clientX-r.left)+'px');p.style.setProperty('--ly',(e.clientY-r.top)+'px');});
