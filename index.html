@@ -82,7 +82,7 @@ a{color:#555}a:hover{color:#000}
 <div style="display: flex; justify-content: space-between; width: min(74vw, 700px); font-size: 11px; color: #A1A1AA; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase"><span>Loading the bag</span><span data-intro-pct="">0 %</span></div>
 </div>
 <div data-intro-flash="" aria-hidden="true" style="position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none"></div>
-<div data-neon="" data-src="assets/logom.png" data-colors="#ffc9f4,#ea6fe0,#d351b6,#a6f3fa,#6fd6f7,#5aaef0,#2b4bb8,#121646" data-base="#a855f7" data-heat="0.5" data-radius="1.5" data-softness="0.25" data-swell="0.1" data-speed="2" data-ignite="1" data-interactive="0" data-grow="0" data-idle="drift" data-scale="0.8" data-intro-logo="" data-wait="slam" class="neon-logo-container" role="img" aria-label="Logo 50M$" style="position: relative; overflow: hidden; position: absolute; left: 50%; top: 50%; width: min(88vw, 940px); aspect-ratio: 2 / 1; margin: calc(min(88vw, 940px) * -0.25) 0 0 calc(min(88vw, 940px) * -0.5); opacity: 0; transform: scale(.85); pointer-events: none"><canvas class="neon-logo-canvas" aria-hidden="true" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%"></canvas></div>
+<div data-neon="" data-src="assets/logom.png" data-colors="#ffc9f4,#ea6fe0,#d351b6,#a6f3fa,#6fd6f7,#5aaef0,#2b4bb8,#121646" data-base="#a855f7" data-heat="0.5" data-radius="1.5" data-softness="0.25" data-swell="0.1" data-speed="2" data-ignite="1" data-interactive="1" data-grow="0" data-idle="drift" data-scale="0.8" data-intro-logo="" data-wait="slam" class="neon-logo-container" role="img" aria-label="Logo 50M$" style="position: relative; overflow: hidden; position: absolute; left: 50%; top: 50%; width: min(88vw, 940px); aspect-ratio: 2 / 1; margin: calc(min(88vw, 940px) * -0.25) 0 0 calc(min(88vw, 940px) * -0.5); opacity: 0; transform: scale(.85); pointer-events: none"><canvas class="neon-logo-canvas" aria-hidden="true" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%"></canvas></div>
 <button data-intro-skip="" type="button" style="position: absolute; right: 18px; bottom: 18px; min-height: 44px; padding: 0 18px; border: 1px solid #52525B; border-radius: 999px; background: rgba(5,5,5,.6); color: #D4D4D8; font-size: 11px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Přeskočit ›</button>
 </div>
 
@@ -1193,6 +1193,7 @@ const mount = (container, canvas, settings) => {
     intersection.observe(container);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     container.addEventListener('pointerdown', onPointerDown);
+    container.addEventListener('neon-flare', () => { const r = container.getBoundingClientRect(); state.flare = { x: r.width / 2, y: r.height / 2, age: 0 }; wake(); });
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
     canvas.addEventListener('webglcontextlost', onLost);
@@ -1214,10 +1215,12 @@ const mount = (container, canvas, settings) => {
       // the hero logo waits for the page intro, so its own power-on is seen
       const go = () => { if (alive) show({ kind: 'image', image, key: settings.src }); };
       image.onload = () => {
+        // during a live page intro the intro's own logo flies in and takes this logo's place
+        if (settings.hero && window.__introLive) return;
         const slam = settings.wait === 'slam';
         if (!settings.wait || (slam ? window.__introSlam : window.__introDone) || !document.querySelector('[data-intro]')) { go(); return; }
         let done = false;
-        const once = () => { if (done) return; done = true; setTimeout(go, slam ? 0 : 250); };
+        const once = () => { if (done) return; done = true; if (settings.hero && window.__introLive) return; setTimeout(go, slam ? 0 : 250); };
         window.addEventListener(slam ? '50m-slam' : '50m-intro-done', once, { once: true });
         setTimeout(once, 10000);
       };
@@ -2249,49 +2252,87 @@ function tick(ts) {
     later(slam, 380);
   }
 }
+var hero = document.querySelector('[data-hero-logo]'), W = 0, H = 0, s0 = 1;
+// the intro logo gets the hero logo's exact box size up front, so landing is a pure move (no canvas resize, no flicker)
+function prep() {
+  if (W) return;
+  W = hero ? hero.offsetWidth : Math.min(innerWidth * 0.88, 940); H = W / 2;
+  s0 = Math.min(innerWidth * 0.88, 940) / W;
+  logo.style.width = W + 'px';
+  logo.style.margin = (-H / 2) + 'px 0 0 ' + (-W / 2) + 'px';
+  logo.style.transformOrigin = '0 0';
+}
+function tf(dx, dy, s) { return 'translate(' + (dx + (1 - s) * W / 2).toFixed(1) + 'px,' + (dy + (1 - s) * H / 2).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')'; }
 function slam() {
   if (fin || window.__introSlam) return;
+  prep();
+  logo.style.transition = 'none'; logo.style.transform = tf(0, 0, s0 * 0.8);
   window.__introSlam = true; window.dispatchEvent(new Event('50m-slam'));
   main.style.transition = 'opacity .35s, transform .45s'; main.style.opacity = '0'; main.style.transform = 'scale(.92)';
-  logo.style.transition = 'transform .7s cubic-bezier(.2,1,.3,1), opacity .5s'; logo.style.opacity = '1'; logo.style.transform = 'scale(1)';
-  later(open, 1250);
+  void logo.offsetWidth;
+  logo.style.transition = 'transform .7s cubic-bezier(.2,1.5,.3,1), opacity .4s'; logo.style.opacity = '1'; logo.style.transform = tf(0, 0, s0);
+  later(open, 1150);
 }
-/* the intro logo flies into the hero logo's exact box, the black curtain fades around it */
+/* the intro logo winds up, then slams into the hero logo's box and becomes it */
 function open() {
   if (fin) return; fin = true;
   timers.forEach(clearTimeout); cancelAnimationFrame(craf);
   try { sessionStorage.setItem('50m-i', '1'); } catch (e) {}
-  var hero = document.querySelector('[data-hero-logo]');
-  if (hero) { hero.classList.remove('pop'); hero.style.animation = 'none'; }
-  document.querySelectorAll('.pop').forEach(function (el) { if (hero && el.contains(hero)) { el.style.animation = 'none'; return; } el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
-  if (!window.__introSlam) { window.__introSlam = true; window.dispatchEvent(new Event('50m-slam')); }
+  prep();
+  if (!window.__introSlam) { window.__introSlam = true; window.dispatchEvent(new Event('50m-slam')); logo.style.transform = tf(0, 0, s0); }
+  var card = null;
+  document.querySelectorAll('.pop').forEach(function (el) {
+    if (hero && el.contains(hero)) { el.style.animation = 'none'; if (el !== hero) card = el; return; }
+    el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  });
   scrollTo(0, 0);
   start();
   o.style.pointerEvents = 'none';
   var skip = q('[data-intro-skip]'); if (skip) skip.style.display = 'none';
-  main.style.transition = 'opacity .25s'; main.style.opacity = '0';
-  var T = 950, ease = 'cubic-bezier(.65,0,.2,1)';
-  o.style.transition = 'background-color ' + T + 'ms ' + ease;
-  cv.style.transition = 'opacity ' + (T * 0.6) + 'ms ease-out';
+  main.style.transition = 'opacity .2s'; main.style.opacity = '0';
+  var T = 820, HIT = 0.72;
+  o.style.transition = 'background-color ' + Math.round(T * 0.9) + 'ms cubic-bezier(.5,0,.2,1) ' + Math.round(T * 0.15) + 'ms';
+  cv.style.transition = 'opacity ' + Math.round(T * 0.5) + 'ms ease-out';
   requestAnimationFrame(function () {
     o.style.backgroundColor = 'rgba(5,5,5,0)'; cv.style.opacity = '0';
     var hr = hero && hero.getBoundingClientRect();
-    if (hr && hr.width > 0 && hr.bottom > 0) {
-      logo.style.transition = 'none'; logo.style.transform = 'none'; logo.style.opacity = '1';
-      var ir = logo.getBoundingClientRect();
-      logo.style.transformOrigin = '0 0';
-      void logo.offsetWidth;
-      logo.style.transition = 'transform ' + T + 'ms ' + ease;
-      logo.style.transform = 'translate(' + (hr.left - ir.left).toFixed(1) + 'px,' + (hr.top - ir.top).toFixed(1) + 'px) scale(' + (hr.width / ir.width).toFixed(4) + ')';
-    } else {
-      logo.style.transition = 'opacity .5s'; logo.style.opacity = '0';
-    }
+    if (!hr || !(hr.width > 0) || !logo.animate) { logo.style.transition = 'opacity .5s'; logo.style.opacity = '0'; finish(false); return; }
+    var dx = hr.left - (innerWidth / 2 - W / 2), dy = hr.top - (innerHeight / 2 - H / 2);
+    logo.style.transition = 'none'; logo.style.opacity = '1';
+    var an = logo.animate([
+      { transform: tf(0, 0, s0), offset: 0, easing: 'cubic-bezier(.3,0,.3,1)' },
+      { transform: tf(0, 0, s0 * 1.16), offset: 0.24, easing: 'cubic-bezier(.75,0,.95,.55)' },
+      { transform: tf(dx, dy, 0.93), offset: HIT, easing: 'cubic-bezier(.2,0,.3,1)' },
+      { transform: tf(dx, dy, 1.035), offset: 0.86, easing: 'ease-in-out' },
+      { transform: tf(dx, dy, 1), offset: 1 }
+    ], { duration: T, fill: 'forwards' });
+    setTimeout(impact, T * HIT);
+    an.onfinish = function () { finish(true); };
   });
-  setTimeout(function () {
+  function impact() {
+    try { logo.dispatchEvent(new Event('neon-flare')); } catch (e) {}
+    if (card && card.animate) {
+      card.animate([
+        { transform: 'translate(0,0)' }, { transform: 'translate(-9px,5px) rotate(-.4deg)' }, { transform: 'translate(8px,-6px) rotate(.35deg)' },
+        { transform: 'translate(-5px,3px)' }, { transform: 'translate(3px,-2px)' }, { transform: 'translate(0,0)' }
+      ], { duration: 380, easing: 'ease-out' });
+      card.animate([
+        { boxShadow: '0 0 0 0 rgba(234,111,224,0)' }, { boxShadow: '0 0 0 6px rgba(234,111,224,.9), 0 0 120px 30px rgba(111,214,247,.55)', offset: 0.18 },
+        { boxShadow: '0 0 0 0 rgba(234,111,224,0), 0 0 0 0 rgba(111,214,247,0)' }
+      ], { duration: 900, easing: 'ease-out' });
+    }
+  }
+  function finish(swap) {
+    if (swap && hero && hero.parentNode) {
+      logo.getAnimations && logo.getAnimations().forEach(function (a) { a.cancel(); });
+      logo.setAttribute('style', hero.getAttribute('style'));
+      logo.removeAttribute('data-intro-logo'); logo.setAttribute('data-hero-logo', '');
+      logo.classList.remove('pop');
+      hero.parentNode.replaceChild(logo, hero);
+    }
     document.body.style.overflow = prevOv;
-    logo.style.transition = 'opacity .35s ease-out'; logo.style.opacity = '0';
-    setTimeout(function () { o.style.display = 'none'; rainOn = false; cancelAnimationFrame(loop); removeEventListener('resize', size); }, 380);
-  }, T + 40);
+    o.style.display = 'none'; rainOn = false; cancelAnimationFrame(loop); removeEventListener('resize', size);
+  }
 }
 o.addEventListener('click', open);
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(); });
