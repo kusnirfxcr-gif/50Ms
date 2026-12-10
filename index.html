@@ -2280,13 +2280,12 @@ function open() {
   try { sessionStorage.setItem('50m-i', '1'); } catch (e) {}
   prep();
   if (!window.__introSlam) { window.__introSlam = true; window.dispatchEvent(new Event('50m-slam')); logo.style.transform = tf(0, 0, s0); }
-  var card = null;
+  var card = null, pops = [];
   document.querySelectorAll('.pop').forEach(function (el) {
     if (hero && el.contains(hero)) { el.style.animation = 'none'; if (el !== hero) card = el; return; }
-    el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    pops.push(el);
   });
   scrollTo(0, 0);
-  start();
   o.style.pointerEvents = 'none';
   var skip = q('[data-intro-skip]'); if (skip) skip.style.display = 'none';
   main.style.transition = 'opacity .2s'; main.style.opacity = '0';
@@ -2331,6 +2330,9 @@ function open() {
       hero.parentNode.replaceChild(logo, hero);
     }
     document.body.style.overflow = prevOv;
+    // heavy page start (hero video, pop-ins) only after the landing, so the flight never stutters
+    pops.forEach(function (el) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+    start();
     o.style.display = 'none'; rainOn = false; cancelAnimationFrame(loop); removeEventListener('resize', size);
   }
 }
